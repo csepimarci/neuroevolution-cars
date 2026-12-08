@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ms: #f4f4f6;
+  --color-carbon: #0b0b0e;
+  --color-carbon-2: #121217;
+  --color-carbon-3: #1a1a21;
+  --color-crimson: #e60012;
+  --color-crimson-hi: #ff1a2e;
+  --color-steel: #8a8d99;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0b0b0e;
+  color: #f4f4f6;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e60012;
+  color: #fff;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(18, 18, 23, 0.78), rgba(11, 11, 14, 0.7));
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(244, 244, 246, 0.09);
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(244, 244, 246, 0.25), transparent);
+  height: 1px;
+}
+
+.tick-corners {
+  position: relative;
+}
+.tick-corners::before,
+.tick-corners::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #e60012;
+  border-style: solid;
+  pointer-events: none;
+}
+.tick-corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.tick-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.leader-dash {
+  animation: dash 1.6s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #e60012;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leader-dash,
+  .pulse-ring {
+    animation: none;
+  }
+}
