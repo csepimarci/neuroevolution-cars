@@ -5,16 +5,14 @@ generation they start at the line, most of them crash, the best ones get bred an
 mutated, everyone resets and they try again until one completes two laps. Then they
 move on to a harder track.
 
-**▶ Live demo:** https://<your-username>.github.io/neuroevolution-cars/
-
+**▶ Live demo: [csepimarci.github.io/neuroevolution-cars](https://csepimarci.github.io/neuroevolution-cars/)**
 
 **No install, no build, no dependencies.** It is plain HTML + JavaScript.
 
 ## Run it
 
+- **Online:** open the [live demo](https://csepimarci.github.io/neuroevolution-cars/), hosted on GitHub Pages from `main`.
 - **Locally:** download or clone the repo and double-click `index.html`.
-- **GitHub Pages:** in the repo go to *Settings → Pages → Deploy from a branch → `main` / root*.
-  The simulator is then live at `https://<your-user>.github.io/neuroevolution-cars/`.
 
 ## What you see
 
@@ -163,3 +161,7 @@ js/netview.js     live neural-network diagram
 js/main.js        UI wiring and animation loop
 js/bench.js       benchmark runner
 ```
+
+## Tech
+
+Plain HTML, CSS and JavaScript with the Canvas 2D API. No libraries, no build step.
